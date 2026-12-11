@@ -7,13 +7,13 @@ import { services } from '../../data/home';
 
 <section class="section section--stone services" id="services" aria-labelledby="services-title">
   <div class="container">
-    <div class="section-header">
+    <div class="section-header" data-reveal>
       <p class="eyebrow">{services.eyebrow}</p>
       <h2 class="h2" id="services-title">{services.title}</h2>
       <p class="lead">{services.intro}</p>
     </div>
 
-    <ul class="services__grid" role="list">
+    <ul class="services__grid" role="list" data-reveal-stagger>
       {
         services.items.map((item) => (
           <li class="card">

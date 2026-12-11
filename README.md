@@ -39,3 +39,7 @@ Text, links, phone number, reviews, FAQ items, service-area jobs and footer link
 - Fonts are self-hosted via `@fontsource` (Saira, Hanken Grotesk); no external requests.
 - JS is limited to the mobile menu, review slider and demo form messages; the FAQ uses native `<details>`.
 - Forms don't submit anywhere; they show a "not connected yet" message.
+
+## Animations
+
+Hero content fades up on load (`data-intro`, `--i` sets the order). Sections fade up once as they scroll into view: `data-reveal` on an element, or `data-reveal-stagger` on a container to stagger its children. Logic is in `src/scripts/reveal.ts`, styles at the end of `src/styles/global.css`. Only opacity and transform animate, content stays visible without JS, and `prefers-reduced-motion` disables all of it.

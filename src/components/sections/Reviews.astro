@@ -10,7 +10,7 @@ const DOTS = 5;
 
 <section class="section section--white reviews" id="reviews" aria-labelledby="reviews-title">
   <div class="container">
-    <div class="featured">
+    <div class="featured" data-reveal>
       <p class="eyebrow" id="reviews-title">{reviewsIntro.eyebrow}</p>
       <div class="summary">
         <GoogleG size={22} />
@@ -35,7 +35,7 @@ const DOTS = 5;
 
   <hr class="rule container" />
 
-  <div class="slider container" data-slider data-dots={DOTS} role="region" aria-roledescription="carousel" aria-label="More customer reviews">
+  <div class="slider container" data-reveal data-slider data-dots={DOTS} role="region" aria-roledescription="carousel" aria-label="More customer reviews">
     <button class="arrow arrow--prev" type="button" data-prev aria-label="Previous reviews">
       <svg width="48" height="48" viewBox="2 2 48 48" fill="none" aria-hidden="true">
         <path d="M29.5 19L22.5 26L29.5 33" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
