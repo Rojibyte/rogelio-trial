@@ -6,7 +6,7 @@ export const hero = {
   headline: ['Septic', 'pumping,', 'done right.'],
   subhead:
     'Local septic pumping, inspections and repairs for homes across the Lowcountry, SC. One call gets a truck to your driveway.',
-  offerTag: 'Free estimates and no trip charge',
+  offerTag: 'Upfront pricing and no surprise fees',
   primaryCta: 'Call Now',
   secondaryCta: { label: 'See our services', href: '#services' },
   rating: { score: '4.9', label: '120+ reviews on Google' },
@@ -27,7 +27,7 @@ export const services = {
   eyebrow: 'Our services',
   title: 'Everything your septic system needs, from one local crew.',
   intro:
-    'From a quick repair to a brand new system, one local crew handles it. Every visit starts with a free estimate and no trip charge.',
+    'From a quick repair to a brand new system, one local crew handles it. Every visit starts with a free estimate and upfront pricing.',
   items: [
     { icon: 'repair', title: 'Septic repair', text: 'Baffles, lines, tanks and leaks fixed fast, so a small problem stays small.', note: 'Most fixed in one visit' },
     { icon: 'newsystem', title: 'New septic systems', text: 'Design, permits and installation for new homes and full system replacements.', note: 'Permits handled' },
