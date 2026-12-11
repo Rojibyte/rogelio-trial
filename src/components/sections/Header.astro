@@ -302,12 +302,26 @@ import { primaryNav, menuNav } from '../../data/navigation';
       font-weight: 600;
       font-size: 16px;
     }
+    /* Same left-to-right underline as the phone links (see global.css) */
     .nav__links a {
       padding-block: 6px;
-      border-bottom: 2px solid transparent;
+      background-image: linear-gradient(currentColor, currentColor);
+      background-repeat: no-repeat;
+      background-position: 0 100%;
+      background-size: 0% 1.5px;
     }
-    .nav__links a:hover {
-      border-bottom-color: var(--black);
+    .nav__links a:focus-visible {
+      background-size: 100% 1.5px;
+    }
+    @media (hover: hover) {
+      .nav__links a:hover {
+        background-size: 100% 1.5px;
+      }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .nav__links a {
+        transition: background-size 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+      }
     }
     .nav__toggle {
       display: none;
