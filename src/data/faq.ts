@@ -21,7 +21,7 @@ export const estimate = {
   submit: 'Get a free estimate',
   fields: {
     name: { label: 'Full name', placeholder: 'Your name' },
-    phone: { label: 'Phone', placeholder: '843-555-0100' },
+    phone: { label: 'Phone', placeholder: '555-010-0100' },
     address: { label: 'Address or ZIP', placeholder: 'Where is the property?' },
     service: { label: 'Service needed', placeholder: 'Choose a service' },
     message: { label: 'What is going on?', placeholder: 'Slow drains, a smell, a full tank, anything helps' },

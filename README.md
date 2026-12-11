@@ -1,6 +1,6 @@
 # CS Septic & Services — Homepage
 
-Astro 7 static site for the CS Septic & Services homepage (390 / 768 / 1440 breakpoints, matching the Figma design). Content other than the phone number (843-617-2763) is placeholder. Forms and nav links are demo-only.
+Astro 7 static site for the CS Septic & Services homepage (390 / 768 / 1440 breakpoints, matching the Figma design). Content other than the phone number (555-010-0123) is placeholder. Forms and nav links are demo-only.
 
 ## Run
 

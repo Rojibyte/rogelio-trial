@@ -4,8 +4,8 @@ export const site = {
   shortName: 'CS Septic',
   tagline: 'Septic pumping, repair and new systems in the Lowcountry, SC',
   description:
-    'Local septic pumping, inspections and repairs for homes across the Lowcountry, SC. Upfront pricing and no surprise fees. Call 843-617-2763.',
-  phone: { display: '843-617-2763', href: 'tel:+18436172763', e164: '+18436172763' },
+    'Local septic pumping, inspections and repairs for homes across the Lowcountry, SC. Upfront pricing and no surprise fees. Call 555-010-0123.',
+  phone: { display: '555-010-0123', href: 'tel:+15550100123', e164: '+15550100123' },
   address: { street: '100 Main St', locality: 'Summerville', region: 'SC' },
   hours: 'Mon to Sat, 7am to 6pm',
   license: 'SC DES License #10427',
