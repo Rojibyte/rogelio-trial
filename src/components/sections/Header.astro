@@ -1,0 +1,372 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/logo-full-ink.svg';
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+import { site } from '../../data/site';
+import { primaryNav, menuNav } from '../../data/navigation';
+---
+
+<header class="site-header">
+  <div class="utility on-dark">
+    <div class="utility__inner container">
+      <p class="utility__area">
+        <span class="utility__long">Serving homes across the Lowcountry, SC</span>
+        <span class="utility__short">
+          <a href={site.phone.href}>Call {site.phone.display}</a> · Serving the Lowcountry, SC
+        </span>
+      </p>
+      <p class="utility__contact">
+        <span class="utility__address">{site.address.street}, {site.address.locality}, {site.address.region}</span>
+        <a class="utility__phone" href={site.phone.href}>{site.phone.display}</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="nav">
+    <div class="nav__inner container">
+      <a class="nav__logo" href="#top" aria-label={`${site.name} home`}>
+        <Image src={logo} alt={site.name} width={136} height={83} loading="eager" />
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        {primaryNav.map((link) => <a href={link.href}>{link.label}</a>)}
+      </nav>
+
+      <div class="nav__actions">
+        <Button href={site.estimateHref} class="nav__cta">Get a free estimate</Button>
+        <button
+          class="nav__toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-menu"
+          data-menu-open
+        >
+          <Icon name="menu" size={24} />
+          <span class="sr-only">Open menu</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu" id="site-menu" role="dialog" aria-modal="true" aria-label="Site menu" hidden>
+    <div class="menu__utility on-dark">
+      <a href={site.phone.href}>Call {site.phone.display}</a> · Serving the Lowcountry, SC
+    </div>
+    <div class="menu__bar">
+      <a class="nav__logo" href="#top" data-menu-close aria-label={`${site.name} home`}>
+        <Image src={logo} alt="" width={88} height={54} loading="eager" />
+      </a>
+      <button class="menu__close" type="button" data-menu-close>
+        <Icon name="close" size={24} />
+        <span class="sr-only">Close menu</span>
+      </button>
+    </div>
+    <nav class="menu__links" aria-label="Menu">
+      {
+        menuNav.map((link) => (
+          <a href={link.href} data-menu-close>
+            <span>{link.label}</span>
+            <Icon name="arrow-right" size={24} />
+          </a>
+        ))
+      }
+    </nav>
+    <div class="menu__actions">
+      <p>Free estimates, no trip charge</p>
+      <Button href={site.phone.href} block>Call {site.phone.display}</Button>
+      <Button href={site.estimateHref} variant="secondary" block data-menu-close>Get a free estimate</Button>
+    </div>
+  </div>
+</header>
+
+<style>
+  /* ---------- Utility bar ---------- */
+  .utility {
+    background: var(--black);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .utility__inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 37px;
+    padding-block: 10px;
+    text-align: center;
+  }
+  .utility__long,
+  .utility__contact {
+    display: none;
+  }
+  .utility__short a {
+    font-weight: 700;
+  }
+  .utility__short a:hover {
+    text-decoration: underline;
+  }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    background: var(--white);
+  }
+  .nav__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 14px;
+  }
+  .nav__logo {
+    display: block;
+    width: 88px;
+    flex: none;
+  }
+  .nav__logo :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .nav__links {
+    display: none;
+  }
+  .nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .nav__actions :global(.nav__cta) {
+    display: none;
+  }
+  .nav__toggle,
+  .menu__close {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--black);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--black);
+    padding: 0;
+  }
+  .nav__toggle:hover {
+    background: var(--stone);
+  }
+
+  /* ---------- Open menu (mobile + tablet) ---------- */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    overflow-y: auto;
+  }
+  .menu[hidden] {
+    display: none;
+  }
+  .menu__utility {
+    background: var(--black);
+    color: var(--white);
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .menu__utility a {
+    font-weight: 700;
+  }
+  .menu__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+  }
+  .menu__close {
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--black);
+  }
+  .menu__close:focus-visible {
+    outline-offset: 3px;
+  }
+  .menu__links {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 20px 0;
+  }
+  .menu__links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.2;
+  }
+  .menu__links a:first-child {
+    border-bottom-color: var(--black);
+  }
+  .menu__links a:hover {
+    background: var(--stone);
+  }
+  .menu__actions {
+    margin-top: auto;
+    background: var(--stone);
+    padding: 24px 20px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .menu__actions p {
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--graphite);
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (min-width: 768px) {
+    .utility {
+      font-size: 14px;
+    }
+    .utility__inner {
+      justify-content: space-between;
+      text-align: left;
+      min-height: 38px;
+      padding-block: 10px;
+    }
+    .utility__short {
+      display: none;
+    }
+    .utility__long,
+    .utility__contact {
+      display: inline;
+    }
+    .utility__phone {
+      font-weight: 700;
+    }
+    .utility__phone:hover {
+      text-decoration: underline;
+    }
+    .utility__address {
+      display: none;
+      color: var(--silver);
+    }
+    .nav__inner {
+      padding-block: 16px;
+    }
+    .nav__logo {
+      width: 104px;
+    }
+    .nav__actions :global(.nav__cta) {
+      display: inline-flex;
+    }
+    .nav__toggle {
+      width: 56px;
+      height: 56px;
+    }
+  }
+
+  /* ---------- Desktop ---------- */
+  @media (min-width: 1100px) {
+    .nav__inner {
+      padding-block: 10px;
+      min-height: 104px;
+    }
+    .nav__logo {
+      width: 136px;
+    }
+    .nav__links {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      gap: 40px;
+      font-weight: 600;
+      font-size: 16px;
+    }
+    .nav__links a {
+      padding-block: 6px;
+      border-bottom: 2px solid transparent;
+    }
+    .nav__links a:hover {
+      border-bottom-color: var(--black);
+    }
+    .nav__toggle {
+      display: none;
+    }
+    .utility__inner {
+      min-height: 40px;
+    }
+    .utility__contact {
+      display: inline-flex;
+      gap: 28px;
+    }
+    .utility__address {
+      display: inline;
+    }
+    .menu {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  const menu = document.getElementById('site-menu');
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+
+  if (menu && openBtn) {
+    const closeBtns = menu.querySelectorAll<HTMLElement>('[data-menu-close]');
+    const focusables = () =>
+      Array.from(menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
+
+    const setOpen = (open: boolean) => {
+      menu.hidden = !open;
+      openBtn.setAttribute('aria-expanded', String(open));
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      if (open) {
+        menu.querySelector<HTMLElement>('.menu__close')?.focus();
+      } else {
+        openBtn.focus({ preventScroll: true });
+      }
+    };
+
+    openBtn.addEventListener('click', () => setOpen(true));
+    closeBtns.forEach((el) =>
+      el.addEventListener('click', () => {
+        if (!menu.hidden) setOpen(false);
+      }),
+    );
+
+    document.addEventListener('keydown', (e) => {
+      if (menu.hidden) return;
+      if (e.key === 'Escape') {
+        setOpen(false);
+      } else if (e.key === 'Tab') {
+        // keep focus inside the open menu
+        const items = focusables();
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    // Closing on breakpoint change so the page never stays scroll-locked on desktop
+    window.matchMedia('(min-width: 1100px)').addEventListener('change', (e) => {
+      if (e.matches && !menu.hidden) setOpen(false);
+    });
+  }
+</script>

@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary';
+  icon?: string;
+  block?: boolean;
+  small?: boolean;
+  class?: string;
+  ariaLabel?: string;
+  [attr: `data-${string}`]: string | boolean | undefined;
+}
+
+const { href, variant = 'primary', icon, block = false, small = false, class: className, ariaLabel, ...attrs } = Astro.props;
+const classes = ['btn', `btn--${variant}`, block && 'btn--block', small && 'btn--sm', className]
+  .filter(Boolean)
+  .join(' ');
+---
+
+<a class={classes} href={href} aria-label={ariaLabel} {...attrs}>
+  {icon && <Icon name={icon} size={18} class="btn__icon" />}
+  <slot />
+</a>

@@ -1,0 +1,199 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import { howItWorks } from '../../data/home';
+---
+
+<section class="section section--white how" id="how-it-works" aria-labelledby="how-title">
+  <div class="container how__grid">
+    <div class="how__intro">
+      <p class="eyebrow">{howItWorks.eyebrow}</p>
+      <h2 class="h2" id="how-title">{howItWorks.title}</h2>
+    </div>
+
+    <div class="how__photo">
+      <Image
+        src={howItWorks.photo}
+        alt={howItWorks.photoAlt}
+        widths={[700, 1200]}
+        sizes="(min-width: 1100px) 600px, (min-width: 768px) 688px, 350px"
+        quality={70}
+        class="photo"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+
+    <ol class="steps" role="list">
+      {
+        howItWorks.steps.map((step, i) => (
+          <li class="step">
+            <div class="step__rail">
+              <span class="badge">
+                <Icon name={step.icon} size={26} />
+              </span>
+              <span class="step__line" aria-hidden="true" />
+            </div>
+            <div class="step__text">
+              <p class="step__num">Step {i + 1}</p>
+              <h3 class="step__title">{step.title}</h3>
+              <p class="step__body">{step.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .how__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .how__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .how__photo {
+    height: 240px;
+    margin-top: 32px;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 32px 0 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .step {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+  }
+  .step__rail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: none;
+  }
+  .step__line {
+    flex: 1;
+    width: 2px;
+    background: var(--black);
+  }
+  .step:last-child .step__line {
+    display: none;
+  }
+  .step__text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 2px 0 36px;
+    min-width: 0;
+  }
+  .step:last-child .step__text {
+    padding-bottom: 0;
+  }
+  .step__num {
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--muted);
+  }
+  .step__title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  .step__body {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--graphite);
+  }
+
+  /* Tablet: photo full width, steps in a 2 x 2 grid without the rail */
+  @media (min-width: 768px) {
+    .how__intro {
+      gap: 16px;
+    }
+    .how__photo {
+      height: 340px;
+      margin-top: 40px;
+    }
+    .steps {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .step__rail .step__line {
+      display: none;
+    }
+    .step__text,
+    .step:last-child .step__text {
+      padding: 0;
+    }
+  }
+
+  /* Desktop: heading + photo left, timeline right */
+  @media (min-width: 1100px) {
+    .how__grid {
+      grid-template-columns: minmax(0, 600fr) minmax(0, 488fr);
+      column-gap: clamp(48px, 7.77vw, 112px);
+      grid-template-areas:
+        'intro steps'
+        'photo steps';
+      grid-template-rows: auto 1fr;
+      align-items: start;
+    }
+    .how__intro {
+      grid-area: intro;
+      gap: 20px;
+    }
+    .how__photo {
+      grid-area: photo;
+      height: 400px;
+      margin-top: 60px;
+    }
+    .steps {
+      grid-area: steps;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .step {
+      gap: 28px;
+    }
+    .step__line {
+      background: var(--line-soft);
+    }
+    .step__text {
+      gap: 8px;
+    }
+    .step__rail .step__line,
+    .step:last-child .step__line {
+      display: block;
+    }
+    .step:last-child .step__line {
+      display: none;
+    }
+    .step__text {
+      padding: 2px 0 48px;
+    }
+    .step:last-child .step__text {
+      padding-bottom: 0;
+    }
+    .step__title {
+      font-size: 24px;
+    }
+    .step__body {
+      font-size: 17px;
+    }
+  }
+</style>

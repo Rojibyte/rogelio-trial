@@ -1,0 +1,24 @@
+---
+import { icons } from '../../data/icons';
+
+interface Props {
+  name: keyof typeof icons | string;
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 24, class: className } = Astro.props;
+const icon = icons[name];
+if (!icon) throw new Error(`Unknown icon "${name}". Add it to src/data/icons.ts.`);
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox={icon.viewBox}
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+  set:html={icon.body}
+/>

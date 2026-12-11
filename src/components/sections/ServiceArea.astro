@@ -1,0 +1,369 @@
+---
+import { Image } from 'astro:assets';
+import mapArt from '../../assets/map-art.svg';
+import Button from '../ui/Button.astro';
+import { site } from '../../data/site';
+import { serviceArea, mapTowns, mapHomeBase, mapPins, mapLabels, jobs, jobsCta } from '../../data/serviceArea';
+---
+
+<section class="section section--stone area" id="locations" aria-labelledby="area-title">
+  <div class="container">
+    <div class="section-header section-header--narrow section-header--start">
+      <p class="eyebrow">{serviceArea.eyebrow}</p>
+      <h2 class="h2" id="area-title">{serviceArea.title}</h2>
+      <p class="lead">{serviceArea.intro}</p>
+    </div>
+
+    <div class="area__layout">
+      <div class="mapcard">
+        <div class="map" role="img" aria-label={serviceArea.mapLabel}>
+          <div class="map__stage" aria-hidden="true">
+            <Image src={mapArt} alt="" width={640} height={640} class="map__art" loading="lazy" decoding="async" />
+
+            {mapLabels.map((l) => (
+              <span class="map__label" style={`left:${l.x}px;top:${l.y}px;font-size:${l.size}px;letter-spacing:${l.spacing}px`}>{l.text}</span>
+            ))}
+            <span class="map__shield" style="left:77px;top:128px">I-26</span>
+
+            {mapTowns.map((t) => (
+              <span class="map__town" style={`left:${t.x}px;top:${t.y}px`}>
+                <i></i>{t.name}
+              </span>
+            ))}
+
+            {mapPins.map((p) => (
+              <>
+                <span class="map__pin" style={`left:${p.x}px;top:${p.y}px`}>{p.n}</span>
+                <span class="map__pinlabel" style={`left:${p.lx}px;top:${p.ly}px`}>{p.name}</span>
+              </>
+            ))}
+
+            <span class="map__home" style={`left:${mapHomeBase.x}px;top:${mapHomeBase.y}px`}>
+              <i></i>{mapHomeBase.name}
+            </span>
+          </div>
+        </div>
+        <p class="mapcard__caption">{serviceArea.caption}</p>
+      </div>
+
+      <div class="jobs">
+        <ul class="jobs__list" role="list">
+          {jobs.map((job) => (
+            <li class="job">
+              <div class="job__photo">
+                <Image
+                  src={job.photo}
+                  alt={job.alt}
+                  widths={[330, 660]}
+                  sizes="(min-width: 1100px) 132px, (min-width: 768px) 300px, 314px"
+                  quality={70}
+                  class="photo"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <div class="job__text">
+                <p class="job__meta">
+                  <span class="job__pin" aria-hidden="true">{job.n}</span>
+                  <strong>{job.town}</strong>
+                  <span>{job.when}</span>
+                </p>
+                <h3 class="job__title">{job.title}</h3>
+                <p class="job__body">{job.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="jobs__buttons">
+          <Button href={jobsCta.href} variant="secondary">{jobsCta.label}</Button>
+          <Button href={site.phone.href}>Call Now</Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .area__layout {
+    --map-scale: 0.75;
+    --map-h: 380px;
+    --map-x: -15.5px;
+    --map-y: 7px;
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* ---------- Map ---------- */
+  .map {
+    position: relative;
+    width: min(100%, 350px);
+    height: var(--map-h);
+    margin-inline: auto;
+    overflow: hidden;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-map);
+  }
+  .map__stage {
+    position: absolute;
+    left: var(--map-x);
+    top: var(--map-y);
+    width: 640px;
+    height: 640px;
+    transform: scale(var(--map-scale));
+    transform-origin: 0 0;
+    background: var(--white);
+    font-family: var(--font-body);
+    line-height: normal;
+  }
+  .map__art {
+    position: absolute;
+    inset: 0;
+    width: 640px;
+    height: 640px;
+    max-width: none;
+  }
+  .map__stage > span {
+    position: absolute;
+    white-space: nowrap;
+  }
+  .map__label {
+    color: var(--muted);
+  }
+  .map__shield {
+    padding: 2px 6px;
+    background: var(--white);
+    border: 1.5px solid var(--steel);
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 11px;
+    color: var(--graphite);
+  }
+  .map__town {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--black);
+  }
+  .map__town i {
+    width: 10px;
+    height: 10px;
+    border: 2.5px solid var(--black);
+    border-radius: 50%;
+    background: var(--white);
+  }
+  .map__pin {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    background: var(--black);
+    border: 2px solid var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 12px;
+    color: var(--white);
+  }
+  .map__pinlabel {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--black);
+  }
+  .map__home {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 6px;
+    background: var(--black);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--white);
+  }
+  .map__home i {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--white) 0 6px, transparent 6.5px);
+  }
+
+  .mapcard {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .mapcard__caption {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+
+  /* ---------- Jobs ---------- */
+  .jobs {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .jobs__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 1fr;
+  }
+  .job {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+  }
+  .job__photo {
+    height: 180px;
+    border-radius: 2px;
+    overflow: hidden;
+    flex: none;
+  }
+  .job__text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .job__meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--graphite);
+  }
+  .job__meta strong {
+    color: var(--black);
+  }
+  .job__pin {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    background: var(--black);
+    border: 2px solid var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 12px;
+    color: var(--white);
+  }
+  .job__title {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 17px;
+    line-height: 1.25;
+  }
+  .job__body {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--graphite);
+  }
+  .jobs__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (min-width: 768px) {
+    .area__layout {
+      --map-scale: 1.1;
+      --map-h: 420px;
+      --map-x: -8px;
+      --map-y: -58.4px;
+      margin-top: 40px;
+      gap: 32px;
+    }
+    .mapcard {
+      gap: 32px;
+    }
+    .map {
+      width: min(100%, 688px);
+      margin-inline: 0;
+    }
+    .jobs {
+      gap: 32px;
+    }
+    .jobs__list {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .job__photo {
+      height: 160px;
+    }
+    .jobs__buttons {
+      flex-direction: row;
+      gap: 12px;
+    }
+  }
+
+  /* ---------- Desktop ---------- */
+  @media (min-width: 1100px) {
+    .area__layout {
+      --map-scale: 1;
+      --map-h: 640px;
+      --map-x: 0px;
+      --map-y: 0px;
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: 640px minmax(0, 1fr);
+      column-gap: clamp(24px, 2.78vw, 40px);
+      align-items: start;
+    }
+    .mapcard {
+      gap: 0;
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-map);
+      overflow: hidden;
+    }
+    .map {
+      width: 640px;
+      box-shadow: none;
+      border-radius: 0;
+    }
+    .mapcard__caption {
+      padding: 16px 20px;
+      border-top: 1px solid var(--line-map);
+      background: var(--white);
+    }
+    .jobs {
+      gap: 16px;
+    }
+    .jobs__list {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .job {
+      flex-direction: row;
+      gap: 20px;
+      padding: 16px 20px 16px 16px;
+    }
+    .job__photo {
+      width: 132px;
+      height: 104px;
+    }
+    .jobs__buttons {
+      gap: 16px;
+      padding-top: 0;
+    }
+  }
+</style>

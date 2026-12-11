@@ -1,0 +1,290 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/logo-full-white.svg';
+import Button from '../ui/Button.astro';
+import { site } from '../../data/site';
+import { footerColumns, legalLinks } from '../../data/navigation';
+import { footer } from '../../data/faq';
+---
+
+<footer class="footer on-dark">
+  <div class="container footer__inner">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="#top" class="footer__logo" aria-label={`${site.name} home`}>
+          <Image src={logo} alt={site.name} width={170} height={104} loading="lazy" />
+        </a>
+        <p class="footer__blurb">{footer.blurb}<span class="footer__more"> {footer.blurbMore}</span></p>
+        <Button href={site.estimateHref} variant="secondary">Get a free estimate</Button>
+      </div>
+
+      <div class="footer__cols">
+        {
+          footerColumns.map((col) => (
+            <nav class="footer__col" aria-label={col.title}>
+              <h2>{col.title}</h2>
+              <ul role="list">
+                {col.links.map((l) => <li class={(l.hideOn ?? []).map((b) => `hide-${b}`).join(' ')}><a href={l.href}>{l.label}</a></li>)}
+              </ul>
+            </nav>
+          ))
+        }
+        <div class="footer__col footer__contact">
+          <h2>Contact</h2>
+          <a class="footer__phone" href={site.phone.href}>{site.phone.display}</a>
+          <address>
+            <span class="a1">{site.address.street}</span>
+            <span class="a2">{site.address.locality}, {site.address.region}</span>
+            <span class="a3">{site.hours}</span>
+          </address>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bar">
+      <p>© 2026 {site.name}. All rights reserved. {site.license}</p>
+      <ul role="list">
+        {legalLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--black);
+    color: var(--white);
+    padding-block: 64px 32px;
+  }
+  .footer__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .footer__top {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+  .footer__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .footer__logo {
+    width: 150px;
+  }
+  .footer__logo :global(img) {
+    width: 100%;
+    height: auto;
+  }
+  .footer__blurb {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--mist);
+    max-width: 340px;
+  }
+  .footer__brand :global(.btn) {
+    width: 100%;
+  }
+  .footer__cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 24px;
+  }
+  .footer__col h2 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .footer__col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--mist);
+  }
+  .footer__col a:hover {
+    color: var(--white);
+    text-decoration: underline;
+  }
+  .footer__contact {
+    grid-column: 1 / -1;
+  }
+  .footer__phone {
+    white-space: nowrap;
+    display: block;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 26px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+  .footer__contact address {
+    font-style: normal;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--mist);
+    display: flex;
+    flex-direction: column;
+  }
+  .footer__bar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 24px;
+    border-top: 1px solid var(--graphite);
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--steel);
+  }
+  .footer__bar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 24px;
+    font-weight: 500;
+    color: var(--mist);
+  }
+  .footer__bar a:hover {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 768px) {
+    .footer {
+      padding-block: 80px 40px;
+    }
+    .footer__inner {
+      gap: 48px;
+    }
+    .footer__top {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      column-gap: 48px;
+    }
+    .footer__cols {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer__contact {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-top: 8px;
+    }
+    .footer__contact h2 {
+      display: none;
+    }
+    .footer__phone {
+      font-size: 32px;
+      margin: 0;
+    }
+    .footer__contact address {
+      display: block;
+      text-align: right;
+      line-height: 1.3;
+    }
+    .footer__contact address span {
+      display: inline;
+    }
+    .a1::after {
+      content: ', ';
+    }
+    .a2::after {
+      content: ' · ';
+    }
+    .hide-tablet {
+      display: none;
+    }
+    .footer__more {
+      display: none;
+    }
+    .footer__bar {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .footer {
+      padding-block: 120px 40px;
+    }
+    .footer__inner {
+      gap: 64px;
+    }
+    .footer__top {
+      grid-template-columns: 340px 1fr;
+      column-gap: clamp(32px, 4.45vw, 64px);
+    }
+    .footer__logo {
+      width: 170px;
+    }
+    .footer__brand :global(.btn) {
+      width: auto;
+    }
+    .footer__cols {
+      grid-template-columns: repeat(3, 1fr);
+      column-gap: clamp(24px, 3.34vw, 48px);
+    }
+    .footer__col h2 {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    .footer__col ul {
+      gap: 14px;
+      font-size: 16px;
+    }
+    .footer__contact {
+      display: block;
+      grid-column: auto;
+      padding: 0;
+    }
+    .footer__contact h2 {
+      display: block;
+    }
+    .footer__phone {
+      font-size: 22px;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .footer__contact address {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      font-size: 16px;
+      gap: 14px;
+      line-height: 1.3;
+    }
+    .footer__contact address span {
+      display: block;
+    }
+    .a1::after,
+    .a2::after {
+      content: none;
+    }
+    .hide-tablet {
+      display: list-item;
+    }
+    .hide-desktop {
+      display: none;
+    }
+    .footer__more {
+      display: inline;
+    }
+    .footer__bar {
+      padding-top: 28px;
+    }
+  }
+</style>
