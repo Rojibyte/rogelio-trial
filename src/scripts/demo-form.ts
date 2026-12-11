@@ -10,7 +10,7 @@ export function initDemoForms() {
       const status = form.querySelector<HTMLElement>('[data-form-status]');
       if (status) {
         status.classList.remove('sr-only');
-        status.textContent = 'Thanks! This form is not connected yet, so nothing was sent. Please call 843-617-2763.';
+        status.textContent = 'Thanks! This form is not connected yet, so nothing was sent. Please call 555-010-0123.';
       }
     });
   });
