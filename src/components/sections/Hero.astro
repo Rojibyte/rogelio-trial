@@ -16,15 +16,15 @@ const { images } = Astro.props;
 <section class="hero" aria-labelledby="hero-title" id="top">
   <div class="hero__stage">
     <div class="hero__copy">
-      <h1 id="hero-title" class="hero__title">
+      <h1 id="hero-title" class="hero__title" data-intro style="--i:0">
         {hero.headline.map((line) => <span>{line} </span>)}
       </h1>
-      <p class="hero__lead">{hero.subhead}</p>
-      <div class="hero__ctas">
+      <p class="hero__lead" data-intro style="--i:1">{hero.subhead}</p>
+      <div class="hero__ctas" data-intro style="--i:2">
         <Button href={site.phone.href} block class="hero__call">{hero.primaryCta}</Button>
         <Button href={hero.secondaryCta.href} variant="secondary" block>{hero.secondaryCta.label}</Button>
       </div>
-      <div class="rating-chip">
+      <div class="rating-chip" data-intro style="--i:3">
         <GoogleG size={28} />
         <div class="rating-chip__text">
           <div class="rating-chip__top">
@@ -48,11 +48,11 @@ const { images } = Astro.props;
         fetchpriority="high"
         decoding="async"
       />
-      <p class="hero__tag">{hero.offerTag}</p>
+      <p class="hero__tag" data-intro="slide" style="--i:5">{hero.offerTag}</p>
     </div>
   </div>
 
-  <form class="hero-form" action="#estimate" method="post" data-demo-form aria-label="Quick free estimate request">
+  <form class="hero-form" data-intro style="--i:4" action="#estimate" method="post" data-demo-form aria-label="Quick free estimate request">
     <div class="hero-form__title">
       <p>{hero.formTitle}</p>
       <span>{hero.formNote}</span>
@@ -141,6 +141,7 @@ const { images } = Astro.props;
 
   .hero__media {
     position: relative;
+    overflow: hidden;
     height: 340px;
     background: var(--stone);
   }

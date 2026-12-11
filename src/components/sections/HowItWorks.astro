@@ -6,12 +6,12 @@ import { howItWorks } from '../../data/home';
 
 <section class="section section--white how" id="how-it-works" aria-labelledby="how-title">
   <div class="container how__grid">
-    <div class="how__intro">
+    <div class="how__intro" data-reveal>
       <p class="eyebrow">{howItWorks.eyebrow}</p>
       <h2 class="h2" id="how-title">{howItWorks.title}</h2>
     </div>
 
-    <div class="how__photo">
+    <div class="how__photo" data-reveal>
       <Image
         src={howItWorks.photo}
         alt={howItWorks.photoAlt}
@@ -24,7 +24,7 @@ import { howItWorks } from '../../data/home';
       />
     </div>
 
-    <ol class="steps" role="list">
+    <ol class="steps" role="list" data-reveal-stagger>
       {
         howItWorks.steps.map((step, i) => (
           <li class="step">

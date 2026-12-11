@@ -7,7 +7,7 @@ import { site } from '../../data/site';
 import { primaryNav, menuNav } from '../../data/navigation';
 ---
 
-<header class="site-header">
+<header class="site-header" data-intro="down">
   <div class="utility on-dark">
     <div class="utility__inner container">
       <p class="utility__area">
@@ -73,7 +73,7 @@ import { primaryNav, menuNav } from '../../data/navigation';
       }
     </nav>
     <div class="menu__actions">
-      <p>Free estimates, no trip charge</p>
+      <p>Upfront pricing and no surprise fees</p>
       <Button href={site.phone.href} block>Call {site.phone.display}</Button>
       <Button href={site.estimateHref} variant="secondary" block data-menu-close>Get a free estimate</Button>
     </div>

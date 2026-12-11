@@ -351,3 +351,54 @@ textarea.control {
   background: var(--white);
   color: var(--black);
 }
+
+
+/* ---------- Motion: hero intro + scroll reveal (transform and opacity only) ----------
+   Hidden states are gated on the `js` class (set in <head>) so content is visible without JS. */
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes drop {
+  from { opacity: 0; transform: translate3d(0, -16px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slide-in {
+  from { opacity: 0; transform: translate3d(-100%, 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-intro] {
+    animation: rise 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+    animation-delay: calc(40ms + var(--i, 0) * 70ms);
+  }
+  .js [data-intro='down'] {
+    animation-name: drop;
+    animation-duration: 0.6s;
+    animation-delay: 0ms;
+  }
+  .js [data-intro='slide'] {
+    animation-name: slide-in;
+    animation-duration: 0.6s;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .js [data-intro='fade'] {
+    animation-name: fade;
+    animation-duration: 0.4s;
+  }
+  .js [data-reveal]:not(.is-in),
+  .js [data-reveal-stagger]:not(.is-in) > * {
+    opacity: 0;
+  }
+  .js [data-reveal].is-in {
+    animation: rise 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  }
+  .js [data-reveal-stagger].is-in > * {
+    animation: rise 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+    animation-delay: calc(min(var(--i, 0), 5) * 70ms);
+  }
+}

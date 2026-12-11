@@ -8,14 +8,14 @@ import { serviceArea, mapTowns, mapHomeBase, mapPins, mapLabels, jobs, jobsCta }
 
 <section class="section section--stone area" id="locations" aria-labelledby="area-title">
   <div class="container">
-    <div class="section-header section-header--narrow section-header--start">
+    <div class="section-header section-header--narrow section-header--start" data-reveal>
       <p class="eyebrow">{serviceArea.eyebrow}</p>
       <h2 class="h2" id="area-title">{serviceArea.title}</h2>
       <p class="lead">{serviceArea.intro}</p>
     </div>
 
     <div class="area__layout">
-      <div class="mapcard">
+      <div class="mapcard" data-reveal>
         <div class="map" role="img" aria-label={serviceArea.mapLabel}>
           <div class="map__stage" aria-hidden="true">
             <Image src={mapArt} alt="" width={640} height={640} class="map__art" loading="lazy" decoding="async" />
@@ -47,7 +47,7 @@ import { serviceArea, mapTowns, mapHomeBase, mapPins, mapLabels, jobs, jobsCta }
       </div>
 
       <div class="jobs">
-        <ul class="jobs__list" role="list">
+        <ul class="jobs__list" role="list" data-reveal-stagger>
           {jobs.map((job) => (
             <li class="job">
               <div class="job__photo">
