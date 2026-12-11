@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Pixel size of each star. */
+  size?: number;
+  gap?: number;
+  label?: string;
+}
+const { size = 13, gap = 1, label = 'Rated 5 out of 5 stars' } = Astro.props;
+---
+
+<span class="stars" role="img" aria-label={label} style={`gap:${gap}px`}>
+  {[0, 1, 2, 3, 4].map(() => <Icon name="star" size={size} />)}
+</span>
+
+<style>
+  .stars {
+    display: inline-flex;
+    color: var(--black);
+  }
+</style>

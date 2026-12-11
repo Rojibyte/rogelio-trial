@@ -1,0 +1,151 @@
+---
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+import { site } from '../../data/site';
+import { services } from '../../data/home';
+---
+
+<section class="section section--stone services" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">{services.eyebrow}</p>
+      <h2 class="h2" id="services-title">{services.title}</h2>
+      <p class="lead">{services.intro}</p>
+    </div>
+
+    <ul class="services__grid" role="list">
+      {
+        services.items.map((item) => (
+          <li class="card">
+            <span class="badge card__badge">
+              <Icon name={item.icon} size={26} />
+            </span>
+            <h3 class="card__title">{item.title}</h3>
+            <p class="card__text">{item.text}</p>
+            <div class="card__action">
+              <span class="card__note">{item.note}</span>
+              <Button href={site.phone.href} small class="card__call" ariaLabel={`Call now about ${item.title.toLowerCase()}`}>
+                Call Now
+              </Button>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .services__grid {
+    list-style: none;
+    padding: 0;
+    margin: 32px 0 0;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    min-height: 316px;
+    padding: 32px 32px 28px;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    color: var(--black);
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .card__badge {
+    margin-bottom: 28px;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .card__title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+  .card__text {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--graphite);
+    transition: color 0.2s ease;
+  }
+  .card__action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-faint);
+    transition: border-color 0.2s ease;
+  }
+  .card__text + .card__action {
+    margin-top: auto;
+  }
+  .card__note {
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.3;
+    color: var(--graphite);
+    transition: color 0.2s ease;
+  }
+  .card :global(.card__call) {
+    flex: none;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  /* Hover / keyboard focus: the whole card turns black */
+  .card:hover,
+  .card:focus-within {
+    background: var(--black);
+    color: var(--white);
+  }
+  .card:hover .card__badge,
+  .card:focus-within .card__badge {
+    background: var(--white);
+    border-color: var(--white);
+  }
+  .card:hover .card__text,
+  .card:focus-within .card__text {
+    color: var(--silver);
+  }
+  .card:hover .card__action,
+  .card:focus-within .card__action {
+    border-top-color: var(--graphite);
+  }
+  .card:hover .card__note,
+  .card:focus-within .card__note {
+    color: var(--white);
+  }
+  .card:hover :global(.card__call),
+  .card:focus-within :global(.card__call) {
+    background: var(--white);
+    color: var(--black);
+  }
+  .card:focus-within :global(.card__call:focus-visible) {
+    outline-color: var(--white);
+  }
+
+  @media (min-width: 768px) {
+    .services__grid {
+      margin-top: 40px;
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1100px) {
+    .services__grid {
+      margin-top: 64px;
+      gap: 24px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

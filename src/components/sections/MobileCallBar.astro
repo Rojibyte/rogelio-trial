@@ -1,0 +1,40 @@
+---
+import Button from '../ui/Button.astro';
+import { site } from '../../data/site';
+---
+
+<div class="callbar" role="region" aria-label="Quick contact">
+  <Button href={site.phone.href} block>Call Now</Button>
+  <Button href={site.estimateHref} variant="secondary" block>Free estimate</Button>
+</div>
+
+<style>
+  .callbar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 50;
+    display: flex;
+    gap: 12px;
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    background: var(--white);
+    box-shadow: 0 -4px 16px #0000001f;
+  }
+  .callbar :global(.btn) {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 12px;
+  }
+  @media (min-width: 768px) {
+    .callbar {
+      display: none;
+    }
+  }
+</style>
+
+<style is:global>
+  @media (max-width: 767.98px) {
+    body {
+      padding-bottom: 80px;
+    }
+  }
+</style>

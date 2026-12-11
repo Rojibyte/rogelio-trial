@@ -1,0 +1,459 @@
+---
+import Button from '../ui/Button.astro';
+import Stars from '../ui/Stars.astro';
+import GoogleG from '../ui/GoogleG.astro';
+import { site } from '../../data/site';
+import { reviewsIntro, featuredReview, reviews } from '../../data/reviews';
+
+const DOTS = 5;
+---
+
+<section class="section section--white reviews" id="reviews" aria-labelledby="reviews-title">
+  <div class="container">
+    <div class="featured">
+      <p class="eyebrow" id="reviews-title">{reviewsIntro.eyebrow}</p>
+      <div class="summary">
+        <GoogleG size={22} />
+        <Stars size={20} gap={4} label={`Rated ${reviewsIntro.rating} out of 5 stars on Google`} />
+        <p>{reviewsIntro.summary}</p>
+      </div>
+      <figure class="featured__quote">
+        <blockquote>
+          <p class="featured__title">“{featuredReview.quote}”</p>
+          <p class="featured__text">{featuredReview.text}</p>
+        </blockquote>
+        <figcaption class="reviewer">
+          <span class="avatar" aria-hidden="true">{featuredReview.initials}</span>
+          <span class="reviewer__text">
+            <strong>{featuredReview.name}</strong>
+            <span>{featuredReview.place}</span>
+          </span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <hr class="rule container" />
+
+  <div class="slider container" data-slider data-dots={DOTS} role="region" aria-roledescription="carousel" aria-label="More customer reviews">
+    <button class="arrow arrow--prev" type="button" data-prev aria-label="Previous reviews">
+      <svg width="48" height="48" viewBox="2 2 48 48" fill="none" aria-hidden="true">
+        <path d="M29.5 19L22.5 26L29.5 33" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <ul class="track" role="list" data-track tabindex="0" aria-label="Customer reviews, scroll sideways for more">
+      {
+        reviews.map((r, i) => (
+          <li class="review" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${reviews.length}`}>
+            <div class="review__rating">
+              <Stars size={18} gap={3} label="Rated 5 out of 5 stars" />
+              <GoogleG size={20} />
+            </div>
+            <h3 class="review__title">{r.title}</h3>
+            <p class="review__text">{r.text}</p>
+            <div class="reviewer review__who">
+              <span class="avatar" aria-hidden="true">{r.initials}</span>
+              <span class="reviewer__text">
+                <strong>{r.name}</strong>
+                <span>{r.place}</span>
+              </span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <button class="arrow arrow--next" type="button" data-next aria-label="Next reviews">
+      <svg width="48" height="48" viewBox="2 2 48 48" fill="none" aria-hidden="true">
+        <path d="M22.5 19L29.5 26L22.5 33" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <div class="dots" role="group" aria-label="Choose reviews to show">
+      {
+        Array.from({ length: DOTS }, (_, i) => (
+          <button type="button" class="dot" data-dot={i} aria-label={`Show reviews group ${i + 1} of ${DOTS}`} aria-current={i === 0 ? 'true' : undefined}></button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="reviews__buttons">
+      <Button href={reviewsIntro.googleUrl} variant="secondary">Read all reviews on Google</Button>
+      <Button href={site.phone.href}>Call Now</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .reviews {
+    --card-w: 300px;
+    --card-gap: 16px;
+    overflow-x: clip;
+  }
+  .featured {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+  }
+  .featured .eyebrow {
+    align-self: stretch;
+    text-align: center;
+  }
+  .summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .summary :global(.stars) {
+    transform: scale(0.9);
+    margin-inline: -4px;
+  }
+  .featured__quote {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    max-width: 1000px;
+  }
+  blockquote {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .featured__title {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 30px;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+  .featured__text {
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--graphite);
+    max-width: 680px;
+  }
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+  }
+  .avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--black);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .reviewer__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1.3;
+  }
+  .reviewer__text strong {
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .reviewer__text span {
+    font-size: 14px;
+    color: var(--graphite);
+  }
+
+  .rule {
+    display: none;
+    border: 0;
+    height: 1px;
+    background: var(--line-soft);
+    padding: 0;
+  }
+
+  /* Slider: full-bleed scroll-snap track, the next card peeks on small screens */
+  .slider {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    max-width: none;
+    padding-inline: 0;
+    margin-top: 24px;
+  }
+  .track {
+    list-style: none;
+    margin: 0;
+    padding: 0 var(--gutter);
+    display: flex;
+    gap: var(--card-gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+  .review {
+    flex: 0 0 var(--card-w);
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 470px;
+    padding: 32px;
+    background: var(--stone);
+    border-radius: var(--radius);
+  }
+  .review__rating {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .review__title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.25;
+  }
+  .review__text {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--graphite);
+  }
+  .review__who {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-card);
+  }
+  .arrow {
+    display: none;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 2px solid var(--black);
+    border-radius: var(--radius);
+    background: var(--white);
+    color: var(--black);
+  }
+  .arrow--next {
+    background: var(--black);
+    color: var(--white);
+  }
+  .arrow:hover {
+    opacity: 0.85;
+  }
+  .dots {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--dot-idle);
+    position: relative;
+  }
+  .dot::after {
+    /* larger invisible tap target */
+    content: '';
+    position: absolute;
+    inset: -12px -6px;
+  }
+  .dot[aria-current='true'] {
+    background: var(--black);
+  }
+  .reviews__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  @media (min-width: 768px) {
+    .reviews {
+      --card-w: 330px;
+    }
+    .featured {
+      gap: 28px;
+    }
+    .summary {
+      font-size: 16px;
+      flex-wrap: nowrap;
+    }
+    .summary :global(.stars) {
+      transform: none;
+      margin: 0;
+    }
+    .featured__title {
+      font-size: 44px;
+      line-height: 1.09;
+      max-width: 640px;
+    }
+    .featured__text {
+      font-size: 18px;
+      line-height: 1.6;
+      max-width: 560px;
+    }
+    .reviews__buttons {
+      flex-direction: row;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .dots {
+      margin-top: 28px;
+    }
+    .slider {
+      margin-top: 28px;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .reviews {
+      --card-gap: 24px;
+    }
+    .featured__title {
+      font-size: clamp(44px, 4.03vw, 58px);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      max-width: 1000px;
+    }
+    .featured__text {
+      font-size: 20px;
+      max-width: 680px;
+    }
+    .rule {
+      display: block;
+      margin-top: 64px;
+    }
+    .slider {
+      grid-template-columns: 52px minmax(0, 1fr) 52px;
+      column-gap: 24px;
+      max-width: calc(var(--container) + var(--gutter) * 2);
+      padding-inline: var(--gutter);
+      margin-top: 64px;
+      align-items: center;
+    }
+    .arrow {
+      display: block;
+    }
+    .arrow--prev {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .track {
+      grid-column: 2;
+      grid-row: 1;
+      padding: 0;
+      scroll-padding-inline: 0;
+      /* three cards visible */
+      --card-w: calc((100% - var(--card-gap) * 2) / 3);
+    }
+    .review {
+      flex-basis: var(--card-w);
+      min-height: 414px;
+    }
+    .arrow--next {
+      grid-column: 3;
+      grid-row: 1;
+    }
+    .dots {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      margin-top: 64px;
+    }
+    .reviews__buttons {
+      margin-top: 64px;
+      gap: 16px;
+    }
+  }
+</style>
+
+<script>
+  const slider = document.querySelector<HTMLElement>('[data-slider]');
+  if (slider) {
+    const track = slider.querySelector<HTMLElement>('[data-track]')!;
+    const dots = Array.from(slider.querySelectorAll<HTMLButtonElement>('[data-dot]'));
+    const prev = slider.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = slider.querySelector<HTMLButtonElement>('[data-next]');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const behavior = (): ScrollBehavior => (reduce.matches ? 'auto' : 'smooth');
+
+    const maxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
+    const step = () => {
+      const card = track.querySelector<HTMLElement>('.review');
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return (card?.offsetWidth ?? track.clientWidth) + gap;
+    };
+
+    const update = () => {
+      const max = maxScroll();
+      const progress = max > 0 ? track.scrollLeft / max : 0;
+      const active = Math.round(progress * (dots.length - 1));
+      dots.forEach((dot, i) => {
+        if (i === active) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    };
+
+    let ticking = false;
+    track.addEventListener(
+      'scroll',
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          update();
+          ticking = false;
+        });
+      },
+      { passive: true },
+    );
+
+    // Arrows wrap around so they never look disabled.
+    next?.addEventListener('click', () => {
+      const atEnd = track.scrollLeft >= maxScroll() - 4;
+      track.scrollTo({ left: atEnd ? 0 : track.scrollLeft + step(), behavior: behavior() });
+    });
+    prev?.addEventListener('click', () => {
+      const atStart = track.scrollLeft <= 4;
+      track.scrollTo({ left: atStart ? maxScroll() : track.scrollLeft - step(), behavior: behavior() });
+    });
+    dots.forEach((dot, i) =>
+      dot.addEventListener('click', () => {
+        const left = dots.length > 1 ? (maxScroll() * i) / (dots.length - 1) : 0;
+        track.scrollTo({ left, behavior: behavior() });
+      }),
+    );
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        track.scrollBy({ left: step(), behavior: behavior() });
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        track.scrollBy({ left: -step(), behavior: behavior() });
+      }
+    });
+    window.addEventListener('resize', update);
+    update();
+  }
+</script>

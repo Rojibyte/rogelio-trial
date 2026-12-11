@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import g from '../../assets/icons/google-g.svg';
+
+interface Props {
+  size?: number;
+}
+const { size = 28 } = Astro.props;
+---
+
+<Image src={g} alt="" width={size} height={size} loading="lazy" decoding="async" class="google-g" />

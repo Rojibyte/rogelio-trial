@@ -1,0 +1,222 @@
+---
+import Icon from '../ui/Icon.astro';
+import { site } from '../../data/site';
+import { services } from '../../data/home';
+import { estimate } from '../../data/faq';
+
+const f = estimate.fields;
+---
+
+<section class="section section--stone estimate" id="estimate" aria-labelledby="estimate-title">
+  <div class="container">
+    <div class="section-header estimate__header">
+      <p class="eyebrow">{estimate.eyebrow}</p>
+      <h2 class="h2" id="estimate-title">{estimate.title}</h2>
+      <p class="lead">{estimate.intro}</p>
+    </div>
+
+    <div class="card">
+      <ul class="band on-dark" role="list">
+        <li>
+          <Icon name="phone" size={26} class="band__icon" />
+          <span>
+            <span class="band__label">Call or text</span>
+            <a class="band__value band__value--lg" href={site.phone.href}>{site.phone.display}</a>
+          </span>
+        </li>
+        <li>
+          <Icon name="mappin" size={26} class="band__icon" />
+          <span>
+            <span class="band__label">Office</span>
+            <span class="band__value">{site.address.street}, {site.address.locality}, {site.address.region}</span>
+          </span>
+        </li>
+        <li>
+          <Icon name="clock" size={26} class="band__icon" />
+          <span>
+            <span class="band__label">Hours</span>
+            <span class="band__value">{site.hours}</span>
+          </span>
+        </li>
+      </ul>
+
+      <form class="form" action="#estimate" method="post" data-demo-form>
+        <div class="form__row">
+          <div class="field">
+            <label class="field__label" for="est-name">{f.name.label}</label>
+            <input class="control" id="est-name" name="name" type="text" autocomplete="name" placeholder={f.name.placeholder} required />
+          </div>
+          <div class="field">
+            <label class="field__label" for="est-phone">{f.phone.label}</label>
+            <input class="control" id="est-phone" name="phone" type="tel" autocomplete="tel" placeholder={f.phone.placeholder} required />
+          </div>
+        </div>
+        <div class="form__row">
+          <div class="field">
+            <label class="field__label" for="est-address">{f.address.label}</label>
+            <input class="control" id="est-address" name="address" type="text" autocomplete="street-address" placeholder={f.address.placeholder} required />
+          </div>
+          <div class="field">
+            <label class="field__label" for="est-service">{f.service.label}</label>
+            <div class="select">
+              <select class="control" id="est-service" name="service" required>
+                <option value="" disabled selected>{f.service.placeholder}</option>
+                {services.items.map((s) => <option value={s.title}>{s.title}</option>)}
+              </select>
+              <Icon name="chevron-down" size={18} />
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="est-message">{f.message.label}</label>
+          <textarea class="control" id="est-message" name="message" rows="4" placeholder={f.message.placeholder}></textarea>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">{estimate.submit}</button>
+        <p class="form__privacy">{estimate.privacy}</p>
+        <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .estimate__header {
+    max-width: 760px;
+  }
+  .estimate__header .lead {
+    max-width: none;
+  }
+  .card {
+    max-width: 860px;
+    margin: 32px auto 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+  .band {
+    list-style: none;
+    margin: 0;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    background: var(--black);
+    color: var(--white);
+  }
+  .band li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .band li > span {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .band__icon {
+    flex: none;
+  }
+  .band__label {
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--steel);
+  }
+  .band__value {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.2;
+  }
+  .band__value--lg {
+    font-size: 26px;
+  }
+  a.band__value:hover {
+    text-decoration: underline;
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+    background: var(--white);
+  }
+  .form__row {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: 1fr;
+  }
+  .form__privacy {
+    font-size: 14px;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--graphite);
+  }
+  .form .form-status {
+    text-align: center;
+    margin-top: -8px;
+  }
+
+  @media (min-width: 768px) {
+    .card {
+      margin-top: 40px;
+    }
+    .band {
+      flex-direction: row;
+      gap: 0;
+      padding: 24px 24px;
+    }
+    .band li {
+      flex: 1 1 0;
+      gap: 12px;
+      padding-right: 12px;
+      align-items: center;
+    }
+    .band__icon {
+      width: 24px;
+      height: 24px;
+    }
+    .band__value {
+      font-size: 16px;
+      line-height: 1.25;
+    }
+    .band__value--lg {
+      font-size: 20px;
+    }
+    .form {
+      padding: 32px;
+    }
+    .form__row {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .card {
+      margin-top: 64px;
+    }
+    .band {
+      padding: 28px 16px;
+    }
+    .band li {
+      padding-inline: 16px;
+      gap: 14px;
+    }
+    .band__icon {
+      width: 26px;
+      height: 26px;
+    }
+    .band__value {
+      font-size: 17px;
+    }
+    .band__value--lg {
+      font-size: 22px;
+    }
+    .form {
+      padding: 40px;
+    }
+  }
+</style>
