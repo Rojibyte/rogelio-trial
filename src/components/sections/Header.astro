@@ -104,9 +104,6 @@ import { primaryNav, menuNav } from '../../data/navigation';
   .utility__short a {
     font-weight: 700;
   }
-  .utility__short a:hover {
-    text-decoration: underline;
-  }
 
   /* ---------- Nav ---------- */
   .nav {
@@ -167,6 +164,22 @@ import { primaryNav, menuNav } from '../../data/navigation';
   }
   .menu[hidden] {
     display: none;
+  }
+  @keyframes menu-in {
+    from { transform: translate3d(0, -100%, 0); }
+    to { transform: none; }
+  }
+  @keyframes menu-out {
+    from { transform: none; }
+    to { transform: translate3d(0, -100%, 0); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu {
+      animation: menu-in 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .menu.is-closing {
+      animation: menu-out 0.28s cubic-bezier(0.55, 0, 0.55, 0.2) forwards;
+    }
   }
   .menu__utility {
     background: var(--black);
@@ -251,9 +264,6 @@ import { primaryNav, menuNav } from '../../data/navigation';
     .utility__phone {
       font-weight: 700;
     }
-    .utility__phone:hover {
-      text-decoration: underline;
-    }
     .utility__address {
       display: none;
       color: var(--silver);
@@ -327,8 +337,24 @@ import { primaryNav, menuNav } from '../../data/navigation';
     const focusables = () =>
       Array.from(menu.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'));
 
+    const finishClose = () => {
+      menu.classList.remove('is-closing');
+      menu.hidden = true;
+    };
+    menu.addEventListener('animationend', (e) => {
+      if (e.target === menu && menu.classList.contains('is-closing')) finishClose();
+    });
+
     const setOpen = (open: boolean) => {
-      menu.hidden = !open;
+      const animate = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (open) {
+        menu.classList.remove('is-closing');
+        menu.hidden = false;
+      } else if (animate) {
+        menu.classList.add('is-closing');
+      } else {
+        finishClose();
+      }
       openBtn.setAttribute('aria-expanded', String(open));
       document.documentElement.style.overflow = open ? 'hidden' : '';
       if (open) {
@@ -341,12 +367,12 @@ import { primaryNav, menuNav } from '../../data/navigation';
     openBtn.addEventListener('click', () => setOpen(true));
     closeBtns.forEach((el) =>
       el.addEventListener('click', () => {
-        if (!menu.hidden) setOpen(false);
+        if (!menu.hidden && !menu.classList.contains('is-closing')) setOpen(false);
       }),
     );
 
     document.addEventListener('keydown', (e) => {
-      if (menu.hidden) return;
+      if (menu.hidden || menu.classList.contains('is-closing')) return;
       if (e.key === 'Escape') {
         setOpen(false);
       } else if (e.key === 'Tab') {
@@ -366,7 +392,7 @@ import { primaryNav, menuNav } from '../../data/navigation';
 
     // Closing on breakpoint change so the page never stays scroll-locked on desktop
     window.matchMedia('(min-width: 1100px)').addEventListener('change', (e) => {
-      if (e.matches && !menu.hidden) setOpen(false);
+      if (e.matches && !menu.hidden) finishClose();
     });
   }
 </script>
