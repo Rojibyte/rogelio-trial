@@ -48,7 +48,7 @@ const { images } = Astro.props;
         fetchpriority="high"
         decoding="async"
       />
-      <p class="hero__tag" data-intro="fade" style="--i:1">{hero.offerTag}</p>
+      <p class="hero__tag" data-intro="slide" style="--i:5">{hero.offerTag}</p>
     </div>
   </div>
 
@@ -141,6 +141,7 @@ const { images } = Astro.props;
 
   .hero__media {
     position: relative;
+    overflow: hidden;
     height: 340px;
     background: var(--stone);
   }
