@@ -57,18 +57,17 @@ const { images } = Astro.props;
       <p>{hero.formTitle}</p>
       <span>{hero.formNote}</span>
     </div>
-    <input class="control" type="text" name="name" autocomplete="name" placeholder="Full name" aria-label="Full name" required />
-    <input class="control" type="tel" name="phone" autocomplete="tel" placeholder="Phone" aria-label="Phone" required />
-    <input class="control" type="text" name="address" autocomplete="postal-code" placeholder="Address or ZIP" aria-label="Address or ZIP" required />
-    <div class="select">
+    <div class="hero-field"><input class="control" type="text" name="name" autocomplete="name" placeholder="Full name" aria-label="Full name" required /></div>
+    <div class="hero-field"><input class="control" type="tel" name="phone" autocomplete="tel" placeholder="Phone" aria-label="Phone" required /></div>
+    <div class="hero-field"><input class="control" type="text" name="address" autocomplete="postal-code" placeholder="Address or ZIP" aria-label="Address or ZIP" required /></div>
+    <div class="hero-field"><div class="select">
       <select class="control" name="service" aria-label="Service needed" required>
         <option value="" disabled selected>Service needed</option>
         {services.items.map((s) => <option value={s.title}>{s.title}</option>)}
       </select>
       <Icon name="chevron-down" size={16} />
-    </div>
+    </div></div>
     <button class="btn btn--primary" type="submit">Send request</button>
-    <p class="form-status sr-only" role="status" aria-live="polite" data-form-status></p>
   </form>
 </section>
 
@@ -261,13 +260,22 @@ const { images } = Astro.props;
       font-size: 13px;
       color: var(--graphite);
     }
-    .hero-form .control,
-    .hero-form .select {
+    .hero-form .hero-field {
+      position: relative;
       flex: 1 1 0;
       min-width: 0;
     }
-    .hero-form .select .control {
-      width: 100%;
+    /* Error text sits in the card's bottom padding so the row never changes height. */
+    .hero-form :global(.field-error) {
+      position: absolute;
+      top: calc(100% + 3px);
+      left: 2px;
+      right: 0;
+      margin: 0;
+      font-size: 12px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .hero-form .btn {
       flex: none;

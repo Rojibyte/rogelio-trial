@@ -73,7 +73,6 @@ const f = estimate.fields;
         </div>
         <button class="btn btn--primary btn--block" type="submit">{estimate.submit}</button>
         <p class="form__privacy">{estimate.privacy}</p>
-        <p class="form-status" role="status" aria-live="polite" data-form-status></p>
       </form>
     </div>
   </div>
@@ -132,8 +131,8 @@ const f = estimate.fields;
   .band__value--lg {
     font-size: 26px;
   }
-  a.band__value:hover {
-    text-decoration: underline;
+  a.band__value {
+    align-self: flex-start;
   }
 
   .form {
