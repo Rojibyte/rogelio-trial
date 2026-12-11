@@ -45,7 +45,7 @@ const DOTS = 5;
     <ul class="track" role="list" data-track tabindex="0" aria-label="Customer reviews, scroll sideways for more">
       {
         reviews.map((r, i) => (
-          <li class="review" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${reviews.length}`}>
+          <li class="review">
             <div class="review__rating">
               <Stars size={18} gap={3} label="Rated 5 out of 5 stars" />
               <GoogleG size={20} />
