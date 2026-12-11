@@ -1,5 +1,4 @@
 import heroDesktop from '../assets/photos/hero-desktop.jpg';
-import heroWide from '../assets/photos/hero-wide.jpg';
 import inspection from '../assets/photos/inspection.jpg';
 import technician from '../assets/photos/technician.jpg';
 
@@ -13,9 +12,7 @@ export const hero = {
   rating: { score: '4.9', label: '120+ reviews on Google' },
   /** Desktop shows the technician shot; tablet and mobile show the truck. */
   desktopPhoto: heroDesktop,
-  widePhoto: heroWide,
   desktopAlt: 'A technician feeding a pump hose into a septic tank in a front yard',
-  wideAlt: 'A septic pumping truck parked in the driveway of a home under live oak trees',
   formTitle: 'Free estimate',
   formNote: 'Takes about 30 seconds',
 };

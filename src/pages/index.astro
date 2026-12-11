@@ -12,29 +12,18 @@ import Faq from '../components/sections/Faq.astro';
 import EstimateForm from '../components/sections/EstimateForm.astro';
 import Footer from '../components/sections/Footer.astro';
 import MobileCallBar from '../components/sections/MobileCallBar.astro';
-import { getHeroImages, heroBreakpoint, heroSizes } from '../lib/hero';
+import { getHeroImages, heroSizes } from '../lib/hero';
 
 const heroImages = await getHeroImages();
 ---
 
 <BaseLayout>
-  <!-- Preload whichever hero photo the viewport will actually use (LCP) -->
   <link
     slot="head"
     rel="preload"
     as="image"
-    imagesrcset={heroImages.desktop.srcset}
-    imagesizes={heroSizes.desktop}
-    media={heroBreakpoint}
-    fetchpriority="high"
-  />
-  <link
-    slot="head"
-    rel="preload"
-    as="image"
-    imagesrcset={heroImages.wide.srcset}
-    imagesizes={heroSizes.wide}
-    media="(max-width: 1099.98px)"
+    imagesrcset={heroImages.srcset}
+    imagesizes={heroSizes}
     fetchpriority="high"
   />
 

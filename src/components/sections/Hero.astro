@@ -5,7 +5,7 @@ import Stars from '../ui/Stars.astro';
 import GoogleG from '../ui/GoogleG.astro';
 import { site } from '../../data/site';
 import { hero, services } from '../../data/home';
-import { heroBreakpoint, heroSizes, type getHeroImages } from '../../lib/hero';
+import { heroSizes, type getHeroImages } from '../../lib/hero';
 
 interface Props {
   images: Awaited<ReturnType<typeof getHeroImages>>;
@@ -37,26 +37,17 @@ const { images } = Astro.props;
     </div>
 
     <div class="hero__media">
-      <picture>
-        <source
-          media={heroBreakpoint}
-          srcset={images.desktop.srcset}
-          sizes={heroSizes.desktop}
-          width={images.desktop.width}
-          height={images.desktop.height}
-        />
-        <img
-          class="photo"
-          src={images.wide.src}
-          srcset={images.wide.srcset}
-          sizes={heroSizes.wide}
-          width={images.wide.width}
-          height={images.wide.height}
-          alt={hero.wideAlt}
-          fetchpriority="high"
-          decoding="async"
-        />
-      </picture>
+      <img
+        class="photo"
+        src={images.src}
+        srcset={images.srcset}
+        sizes={heroSizes}
+        width={images.width}
+        height={images.height}
+        alt={hero.desktopAlt}
+        fetchpriority="high"
+        decoding="async"
+      />
       <p class="hero__tag">{hero.offerTag}</p>
     </div>
   </div>
@@ -153,7 +144,6 @@ const { images } = Astro.props;
     height: 340px;
     background: var(--stone);
   }
-  .hero__media picture,
   .hero__media :global(.photo) {
     width: 100%;
     height: 100%;
