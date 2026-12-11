@@ -9,5 +9,5 @@ const site = process.env.SITE_URL ?? (vercelHost ? `https://${vercelHost}` : und
 export default defineConfig({
   site,
   compressHTML: true,
-  build: { inlineStylesheets: 'auto' },
+  build: { inlineStylesheets: 'always' },
 });
